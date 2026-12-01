@@ -1,9 +1,11 @@
 package com.santiagobole.payments.service;
 
+import com.santiagobole.payments.exceptions.PaymentNotFoundException;
 import com.santiagobole.payments.model.Payment;
 import com.santiagobole.payments.repository.PaymentRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.Optional;
 import java.util.UUID;
 
 @Service
@@ -21,5 +23,10 @@ public class PaymentService {
     public Payment create(long amount, String currency) {
         Payment payment = new Payment(amount, currency,TEST_MERCHANT);
         return paymentRepository.save(payment);
+    }
+
+    public Payment getById(UUID id){
+        return paymentRepository.findByIdAndMerchantId(id, TEST_MERCHANT)
+                .orElseThrow(() -> new PaymentNotFoundException(id));
     }
 }
