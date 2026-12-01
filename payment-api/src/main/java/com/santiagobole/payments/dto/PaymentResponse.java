@@ -6,13 +6,13 @@ import com.santiagobole.payments.model.PaymentStatus;
 import java.util.UUID;
 
 public record PaymentResponse(
-        UUID id, String currency, Long amount, PaymentStatus status
+        UUID id, long amount, String currency, PaymentStatus status
 ) {
     public static PaymentResponse from(Payment payment) {
         return new PaymentResponse(
                 payment.getId(),
-                payment.getCurrency(),
                 payment.getAmount(),
+                payment.getCurrency(),
                 payment.getStatus()
         );
     }
